@@ -54,3 +54,11 @@ binDec [] = 0
 binDec (x:xs)
  |x/=0 && x/=1 = error "Binario no valido"
  |otherwise = (x * 2^length xs) + binDec xs 
+
+--Ejercicio 9
+sinRep :: Eq a => [a] -> [a]
+
+sinRep [] = []
+sinRep (x:xs)
+ |filter (==x) xs /= [] = sinRep xs
+ |otherwise = x : sinRep xs 
